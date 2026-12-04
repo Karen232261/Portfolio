@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Karen Hu Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE personal engineering portfolio: confident, precise, warm
+   IDEA a drawing set: sheet borders, title blocks and callout balloons around real build photos
+   PICTURE a full-width mosaic of her own build photos, each tagged with a balloon that jumps to its project
+   COLOUR white drawing paper, ink, Duke blue fields, magenta from her 3D-printed coil spines
+   TYPE Archivo 800 display + IBM Plex Sans text
+   LAYOUT laptop: name and title block across the top, mosaic beneath; phone: name, mosaic (2 columns), facts */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1018);--ink:light-dark(#111725,#e9edf5);--mute:light-dark(#4a5366,#a9b2c4);--line:light-dark(#c9d0dc,#2a3344);--blue:light-dark(#0b3d91,#123a7a);--blue2:light-dark(#0b3d91,#8fb1ff);--mag:light-dark(#cc2f74,#ff74ac);--paper:light-dark(#f3f6fb,#121826);--onblue:#ffffff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,"IBM Plex Sans",sans-serif;line-height:1.08;letter-spacing:-.02em;text-wrap:balance;margin:0}
+a{color:var(--blue2)}img{max-width:100%;display:block}
+.band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px)}
+.top b{font-family:Archivo,"IBM Plex Sans",system-ui,sans-serif;font-weight:800;font-size:18px;white-space:nowrap}
+.top nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin-left:auto}
+.top nav a{flex:none;color:var(--ink);text-decoration:none;font-size:15px;padding:10px 10px;border-radius:6px}
+.top nav a:hover,.top nav a:focus-visible{background:var(--paper);color:var(--mag)}
+@media(max-width:700px){.top .wrap{flex-wrap:wrap;gap:0}.top nav{margin-left:-10px;width:100%}}
+</style>
+<header class="top"><div class="wrap"><b>Karen Hu</b><nav aria-label="Sections">
+<a href="#research">Research</a><a href="#hardware">Hardware</a><a href="#boards">Agentic PCB</a><a href="#design">Design</a><a href="#cad">CAD</a><a href="#more">More work</a><a href="#courses">Coursework</a><a href="#pubs">Publications</a><a href="#contact">Contact</a></nav></div></header>
+
+<style>
+.hero{padding-bottom:clamp(24px,3vw,40px)}
+.hero .head{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:end;margin-bottom:clamp(20px,3vw,32px)}
+.hero h1{font-size:clamp(52px,8vw,104px);font-weight:800;line-height:.95}
+.hero h1 span{display:block;font-size:clamp(20px,2.2vw,28px);font-weight:700;letter-spacing:-.01em;margin-top:14px;color:var(--blue2)}
+.hero p.lede{font-size:clamp(17px,1.5vw,19px);max-width:60ch;margin:16px 0 0;color:var(--ink)}
+.tb{border:2px solid var(--ink);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));font-size:14px}
+.tb div{padding:10px 14px;border-right:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+.tb div:nth-child(2n){border-right:0}.tb div:nth-last-child(-n+2){border-bottom:0}
+.tb small{display:block;color:var(--mute);font-size:13px}
+.tb strong{font-family:Archivo,"IBM Plex Sans",system-ui,sans-serif;font-size:clamp(20px,2.2vw,26px);line-height:1.15;display:block}
+.mosaic{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:repeat(2,clamp(150px,17vw,230px));gap:8px;border:2px solid var(--ink);padding:8px;position:relative}
+.mosaic a{position:relative;overflow:hidden;border-radius:2px;background:var(--paper)}
+.mosaic img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.mosaic a:hover img{transform:scale(1.04)}
+.mosaic .t1{grid-column:1/3;grid-row:1/3}.mosaic .t2{grid-column:3/5}.mosaic .t3{grid-column:5/7}.mosaic .t4{grid-column:3/4}.mosaic .t5{grid-column:4/6}.mosaic .t6{grid-column:6/7}
+.bal{position:absolute;left:10px;bottom:10px;display:flex;align-items:center;gap:8px;background:var(--bg);color:var(--ink);border:2px solid var(--ink);border-radius:999px;padding:4px 12px 4px 4px;font-size:14px;font-weight:600;text-decoration:none;max-width:calc(100% - 20px)}
+.bal i{width:22px;height:22px;border-radius:50%;background:var(--mag);flex:none}
+.bal em{font-style:normal;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:860px){.hero .head{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.mosaic{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto}.mosaic a{aspect-ratio:1}.mosaic .t1{grid-column:1/3;grid-row:auto;aspect-ratio:4/3}.mosaic .t2,.mosaic .t3,.mosaic .t4,.mosaic .t5,.mosaic .t6{grid-column:auto}.mosaic .t6{display:none}}
+</style>
+<section class="band hero" id="top"><div class="wrap">
+<div class="head">
+<div>
+<h1>Karen Hu<span>Electrical &amp; Computer Engineering, Duke University</span></h1>
+<p class="lede">I like making things :D Welcome to my Portfolio!</p>
+</div>
+<!-- <div class="tb" aria-label="At a glance">
+<div><small>Degree</small><strong>B.S.E. ECE, 2029</strong></div>
+<div><small>GPA</small><strong>3.92 / 4.00</strong></div>
+<div><small>NASA Langley</small><strong>3 summers</strong></div>
+<div><small>Peer-reviewed paper</small><strong>First author</strong></div>
+<div><small>NASA HUNCH</small><strong>2× semifinalist</strong></div>
+<div><small>Certified</small><strong>Autodesk Inventor</strong></div>
+</div> -->
+</div>
+<div class="mosaic">
+<a class="t1" href="#star"><img src="img/star-coil.jpg" alt="Wound copper coil on a 3D-printed spine"><span class="bal"><i></i><em>Stellarator coils</em></span></a>
+<a class="t2" href="#nasa"><img src="img/nasa-denoise.jpg" alt="CALIPSO lidar image before and after denoising" style="object-position:top"><span class="bal"><i></i><em>NASA machine learning</em></span></a>
+<a class="t3" href="#egr"><img src="img/egr-test.jpg" alt="Testing the distance device on a wheelchair" style="object-position:50% 65%"><span class="bal"><i></i><em>Wheelchair device</em></span></a>
+<a class="t4" href="#fca"><img src="img/pcb-fca-3d.jpg" alt="Flight controller PCB in KiCad 3D"><span class="bal"><i></i><em>Agentic PCB</em></span></a>
+<a class="t5" href="#insect"><img src="img/insect-box.jpg" alt="Insect NanoLab enclosure prototype"><span class="bal"><i></i><em>Insect NanoLab</em></span></a>
+<a class="t6" href="#drone"><img src="img/drone.jpg" alt="Quadcopter frame"><span class="bal"><i></i><em>Drone</em></span></a>
+</div>
+</div></section>
+
+<style>
+.sec-h{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:24px 48px;align-items:end;margin-bottom:clamp(24px,3vw,40px);border-bottom:2px solid currentColor;padding-bottom:18px}
+.sec-h h2{font-size:clamp(36px,4.6vw,52px);font-weight:800}
+.sec-h p{margin:0;color:inherit;opacity:.85;max-width:62ch}
+@media(max-width:760px){.sec-h{grid-template-columns:minmax(0,1fr)}}
+.proj{padding-block:clamp(20px,3vw,36px);border-bottom:1px solid var(--line)}
+.proj:last-child{border-bottom:0}
+.ph{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px 48px;align-items:start;margin-bottom:20px}
+.ph h3{font-size:clamp(26px,3vw,36px);font-weight:800}
+.ph .sum{margin:12px 0 0;font-size:17px;max-width:62ch}
+.meta{display:grid;grid-template-columns:max-content minmax(0,1fr);border:1.5px solid currentColor;font-size:14.5px}
+.meta dt,.meta dd{margin:0;padding:7px 12px;border-bottom:1px solid color-mix(in srgb,currentColor 35%,transparent)}
+.meta dt{opacity:.7;border-right:1px solid color-mix(in srgb,currentColor 35%,transparent)}
+.meta dt:nth-last-of-type(1),.meta dd:last-child{border-bottom:0}
+.strip-w{position:relative;margin:4px 0 22px}
+.strip{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;scrollbar-width:thin}
+.strip{--h:clamp(220px,30vw,360px)}
+.strip figure{flex:none;margin:0;scroll-snap-align:start;width:fit-content;max-width:88vw}
+.strip button.zoom{all:unset;cursor:zoom-in;display:block;border:1.5px solid currentColor;background:#fff;line-height:0}
+.strip button.zoom:focus-visible{outline:3px solid var(--mag);outline-offset:2px}
+.strip img{height:var(--h);width:auto;max-width:calc(88vw - 3px);object-fit:contain}
+.strip figcaption{font-size:13.5px;line-height:1.35;padding-top:7px;opacity:.85;width:0;min-width:100%;min-height:3.2em}
+.nav2{display:flex;gap:8px;justify-content:flex-end;margin-top:-6px}
+.nav2 button{width:44px;height:44px;border-radius:50%;border:1.5px solid currentColor;background:transparent;color:inherit;font-size:20px;cursor:pointer}
+.nav2 button:hover,.nav2 button:focus-visible{background:var(--mag);border-color:var(--mag);color:#fff;outline:none}
+.pb{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px 48px}
+.pb h4{font:600 15px/1.3 "IBM Plex Sans",system-ui,sans-serif;margin:0 0 8px;opacity:.75}
+.pb ul{margin:0;padding-left:1.1em}.pb li{margin-bottom:7px;max-width:68ch}
+.res{border-left:4px solid var(--mag);padding:4px 0 4px 16px;margin-bottom:18px}
+.res p{margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0!important;margin:0}
+.chips li{margin:0!important;border:1px solid currentColor;border-radius:999px;padding:3px 11px;font-size:13.5px;white-space:nowrap}
+@media(max-width:760px){.ph,.pb{grid-template-columns:minmax(0,1fr)}}
+.blue{background:var(--blue);color:var(--onblue)}
+.blue a{color:#fff}
+.blue .res{border-color:#ff8fbf}
+</style>
+
+<section class="band" id="research"><div class="wrap">
+<div class="sec-h"><h2>Research</h2><p>Three summers of machine learning at NASA Langley, and a year building a fifth-scale stellarator coil set with Hampton University's fusion group.</p></div>
+
+<article class="proj" id="nasa">
+<div class="ph"><div><h3>Machine learning for NASA satellite data</h3>
+<p class="sum">I turn raw spaceborne lidar and radiometer measurements into cloud and ocean products. The first summer's work became a first-author paper in <i>Frontiers in Remote Sensing</i>; the latest summer added Transformer and Dense U-Net models built from scratch in Python.</p></div>
+<dl class="meta"><dt>Where</dt><dd>Science Directorate, NASA Langley Research Center</dd><dt>When</dt><dd>Summers 2024, 2025 and 2026</dd><dt>Role</dt><dd>Research intern, mentored by Dr. Xiaomei Lu</dd><dt>Data</dt><dd>CALIPSO, MODIS, CMIP6, ECCO</dd></dl></div>
+<div class="strip-w"><div class="strip">
+<figure><button type="button" class="zoom" aria-label="Enlarge: Dense U-Net denoising of a CALIPSO 532 nm browse image: original, 5 km running average, model output"><img src="img/nasa-denoise.jpg" width="1400" height="1293" alt="Dense U-Net denoising of a CALIPSO 532 nm browse image: original, 5 km running average, model output" loading="lazy"></button><figcaption>Dense U-Net denoising of a CALIPSO 532 nm browse image: original, 5 km running average, model output</figcaption></figure>
+<figure><button type="button" class="zoom" aria-label="Enlarge: Ocean temperature anomaly to 150 m depth: my Transformer vs. the 3D Geoformer baseline, predicted vs. actual"><img src="img/nasa-ocean3d.jpg" width="1398" height="1400" alt="Ocean temperature anomaly to 150 m depth: my Transformer vs. the 3D Geoformer baseline, predicted vs. actual" loading="lazy"></button><figcaption>Ocean temperature anomaly to 150 m depth: my Transformer vs. the 3D Geoformer baseline, predicted vs. actual</figcaption></figure>
+<figure><button type="button" class="zoom" aria-label="Enlarge: Predicted vs. actual Niño 3.4 index, one month ahead, including out-of-sample years"><img src="img/nasa-oni.jpg" width="1400" height="500" alt="Predicted vs. actual Niño 3.4 index, one month ahead, including out-of-sample years" loading="lazy"></button><figcaption>Predicted vs. actual Niño 3.4 index, one month ahead, including out-of-sample years</figcaption></figure>
+<figure><button type="button" class="zoom" aria-label="Enlarge: Paper result: CALIPSO-derived vs. MODIS cloud optical depth, near-zero bias"><img src="img/nasa-tau.jpg" width="625" height="391" alt="Paper result: CALIPSO-derived vs. MODIS cloud optical depth, near-zero bias" loading="lazy"></button><figcaption>Paper result: CALIPSO-derived vs. MODIS cloud optical depth, near-zero bias</figcaption></figure>
+<figure><button type="button" class="zoom" aria-label="Enlarge: First ML-derived global map of nighttime water-cloud optical depth from CALIPSO"><img src="img/nasa-night.jpg" width="875" height="656" alt="First ML-derived global map of nighttime water-cloud optical depth from CALIPSO" loading="lazy"></button><figcaption>First ML-derived global map of nighttime water-cloud optical depth from CALIPSO</figcaption></figure>
+<figure><button type="button" class="zoom" aria-label="Enlarge: 2025: standard MODIS cloud-top height vs. CALIPSO, with large scatter"><img src="img/nasa-cth-modis.jpg" width="710" height="561" alt="2025: standard MODIS cloud-top height vs. CALIPSO, with large scatter" loading="lazy"></button><figcaption>2025: standard MODIS cloud-top height vs. CALIPSO, with large scatter</figcaption></figure>
+<figure><button type="button" class="zoom" aria-label="Enlarge: 2025: my neural-network cloud-top height vs. CALIPSO, tight to the 1:1 line"><img src="img/nasa-cth-trained.jpg" width="712" height="556" alt="2025: my neural-network cloud-top height vs. CALIPSO, tight to the 1:1 line" loading="lazy"></button><figcaption>2025: my neural-network cloud-top height vs. CALIPSO, tight to the 1:1 line</figcaption></figure>
+</div><div class="nav2"><button type="button" class="prev" aria-label="Previous image">‹</button><button type="button" class="next" aria-label="Next image">›</button></div></div>
+<!-- <div class="pb"><div><h4>What I did</h4><ul>
+<li><b>2026, ocean and imaging:</b> built Transformer and DDUNet models from scratch in Python on CMIP6 and ECCO ocean data to predict temperature anomalies, benchmarked against the 3D Geoformer; built a second DDUNet to denoise CALIPSO imagery.</li>
+<li><b>2025, nighttime clouds:</b> coded a MATLAB neural network that reads MODIS and CALIPSO data to estimate cloud-top height at night, when passive sensors can't see cloud properties directly.</li>
+<li><b>2024, the paper:</b> trained a MATLAB fitnet (10 and 6 hidden neurons) on three-channel CALIPSO backscatter features, with collocated MODIS optical depth and droplet radius as targets, then applied it to night-only data.</li>
+<li>Used Microsoft Copilot to check and debug neural-network workflows and speed up iteration.</li>
+</ul></div><div> -->
+<div class="res"><p>Near-zero bias against MODIS: about 3 μm spread in effective radius and about 2 in optical depth below 20. Nighttime optical depths came out significantly larger than daytime, consistent with independent AMSR-E data.</p></div>
+<ul class="chips"><li>Python</li><li>MATLAB</li><li>Transformer</li><li>Dense U-Net</li><li>Remote sensing</li><li>Scientific writing</li></ul>
+<p style="margin:16px 0 0;font-size:15px">Hu, K. &amp; Lu, X. (2024). <a href="https://doi.org/10.3389/frsen.2024.1477503">Spaceborne lidar measurement of global cloud properties through machine learning</a>. Frontiers in Remote Sensing 5, 1477503.</p>
+</div></div>
+</article>
+
+<article class="proj" id="star">
+<div class="ph"><div><h3>STAR_Little: a 3D-printed stellarator model</h3>
+<p class="sum">Stellarators confine fusion plasma with twisted external coils instead of a plasma current. With co-researcher Yuna Chung, I scaled Hampton University's STAR_Lite coil geometry down by five, found a cheap way to build the non-planar coils with 3D printing, and mapped the magnetic field they make.</p></div>
+<dl class="meta"><dt>Where</dt><dd>Hampton University fusion group, through GSST</dd><dt>When</dt><dd>Fall 2024 – Summer 2025</dd><dt>Mentor</dt><dd>Dr. Georg Harrer</dd><dt>Output</dt><dd>Co-author, APS DPP 2025 poster</dd></dl></div>
+<div class="strip-w"><div class="strip">
+<figure><button type="button" class="zoom" aria-label="Enlarge: Winding coils with Yuna Chung"><img src="img/star-team.jpg" width="1400" height="1050" alt="Winding coils with Yuna Chung" loading="lazy"></button><figcaption>Winding coils with Yuna Chung</figcaption></figure>
+<figure><button type="button" class="zoom" aria-label="Enlarge: STAR_Lite modular coil set around the plasma volume (Hampton University model)"><img src="img/star-render.jpg" width="979" height="853" alt="STAR_Lite modular coil set around the plasma volume (Hampton University model)" loading="lazy"></button><figcaption>STAR_Lite modular coil set around the plasma volume (Hampton University model)</figcaption></figure>
+<figure><button type="button" class="zoom" aria-label="Enlarge: Prototype 1: rigid copper tubing couldn&#x27;t follow the scaled geometry"><img src="img/star-proto1.jpg" width="1050" height="1400" alt="Prototype 1: rigid copper tubing couldn&#x27;t follow the scaled geometry" loading="lazy"></button><figcaption>Prototype 1: rigid copper tubing couldn&#x27;t follow the scaled geometry</figcaption></figure>
+<figure><button type="button" class="zoom" aria-label="Enlarge: Early PLA spine sections with wire notches"><img src="img/star-proto.jpg" width="1400" height="1050" alt="Early PLA spine sections with wire notches" loading="lazy"></button><figcaption>Early PLA spine sections with wire notches</figcaption></figure>
+<figure><button type="button" class="zoom" aria-label="Enlarge: Scaling the coil in Onshape next to a printed spine"><img src="img/star-cad.jpg" width="1050" height="1400" alt="Scaling the coil in Onshape next to a printed spine" loading="lazy"></button><figcaption>Scaling the coil in Onshape next to a printed spine</figcaption></figure>
+<figure><button type="button" class="zoom" aria-label="Enlarge: Printed spine with clamp guides, ready for winding"><img src="img/star-spines.jpg" width="1050" height="1400" alt="Printed spine with clamp guides, ready for winding" loading="lazy"></button><figcaption>Printed spine with clamp guides, ready for winding</figcaption></figure>
+<figure><button type="button" class="zoom" aria-label="Enlarge: Final coil: 10 AWG silicone wire, 8 turns on the 2.5 cm spine"><img src="img/star-coil.jpg" width="1050" height="1400" alt="Final coil: 10 AWG silicone wire, 8 turns on the 2.5 cm spine" loading="lazy"></button><figcaption>Final coil: 10 AWG silicone wire, 8 turns on the 2.5 cm spine</figcaption></figure>
+<figure><button type="button" class="zoom" aria-label="Enlarge: Fit check of the printed coil set in the 16-gallon vacuum chamber"><img src="img/star-chamber.jpg" width="1050" height="1400" alt="Fit check of the printed coil set in the 16-gallon vacuum chamber" loading="lazy"></button><figcaption>Fit check of the printed coil set in the 16-gallon vacuum chamber</figcaption></figure>
+<figure><button type="button" class="zoom" aria-label="Enlarge: Hall probe on a Thorlabs 3-axis stage measuring the field near the coil"><img src="img/star-probe.jpg" width="1400" height="1050" alt="Hall probe on a Thorlabs 3-axis stage measuring the field near the coil" loading="lazy"></button><figcaption>Hall probe on a Thorlabs 3-axis stage measuring the field near the coil</figcaption></figure>
+<figure><button type="button" class="zoom" aria-label="Enlarge: Measured field, cubic-interpolated contour plot"><img src="img/star-field1.jpg" width="620" height="522" alt="Measured field, cubic-interpolated contour plot" loading="lazy"></button><figcaption>Measured field, cubic-interpolated contour plot</figcaption></figure>
+<figure><button type="button" class="zoom" aria-label="Enlarge: Bx across the Y-Z plane: stronger closer to the coil"><img src="img/star-field2.jpg" width="434" height="581" alt="Bx across the Y-Z plane: stronger closer to the coil" loading="lazy"></button><figcaption>Bx across the Y-Z plane: stronger closer to the coil</figcaption></figure>
+</div><div class="nav2"><button type="button" class="prev" aria-label="Previous image">‹</button><button type="button" class="next" aria-label="Next image">›</button></div></div>
+<!-- <div class="pb"><div><h4>What I did</h4><ul>
+<li>Scaled the STAR_Lite CAD by 1/5 in Onshape and designed printed “spines” with grooves and clamps that guide each wire along the coil path (Bambu Lab X1-Carbon).</li>
+<li>Went through four prototypes: copper tubing (couldn't bend to shape), PLA-carbon fiber (snapped during support removal), a 4 cm PLA spine (too big for the chamber), then a 2.5 cm PLA spine that survived and fit a 16-1/8 in. chamber.</li>
+<li>Wound two modular coils with 10 AWG silicone wire, 8 turns each, powered by a B&amp;K Precision 9140 supply (up to 24 A).</li>
+<li>Calibrated the Hall probe on permanent magnets, then mapped Bx across a plane with 0.01 mm positioning and overlaid the map on coil photos.</li>
+</ul></div><div> -->
+<div class="res"><p>The field followed Biot-Savart and Ampère's law: consistently stronger near the windings, in line with earlier printed stellarators UST_1 and UST_2. Next steps are the remaining five coils, the vacuum chamber, and plasma.</p></div>
+<ul class="chips"><li>Onshape</li><li>3D printing</li><li>Electromagnetics</li><li>Hall probe</li><li>Python plotting</li></ul>
+<p style="margin:16px 0 0;font-size:15px">Co-author: <a href="https://meetings-archive.aps.org/dpp/2025/bp13/63/">Design and Construction of STAR_Lite</a>, APS Division of Plasma Physics 67th Annual Meeting, 2025.</p>
+</div></div>
+</article>
+</div></section>
+
+<section class="band blue" id="hardware"><div class="wrap">
+<div class="sec-h"><h2>Hardware &amp; electronics</h2><p>Boards I designed by hand, plus robots and radios: a CAN test node for Duke Electric Vehicles, my Altium CAM stack, an autonomous robot team, and long-range drone links.</p></div>
+
+<article class="proj" id="can">
+<div class="ph"><div><h3>CAN Testing Node for Duke Electric Vehicles</h3>
+<p class="sum">A low-voltage Teensy 4.1 board for checking how the car's motor controller, battery management system and throttle sensor talk over CAN. You set parameters from a laptop and see which messages go out and come back.</p></div>
+<dl class="meta"><dt>Team</dt><dd>Duke Electric Vehicles</dd><dt>When</dt><dd>Winter 2026 – present</dd><dt>Status</dt><dd>Fabricated</dd><dt>Tools</dt><dd>Altium, KiCad, JLCPCB rules</dd></dl></div>
+<div class="strip-w"><div class="strip">
+<figure><button type="button" class="zoom" aria-label="Enlarge: CAN Testing Node V1 in Altium 3D: Teensy 4.1, CAN transceiver, power switch and screw terminals"><img src="img/can-3d.jpg" width="511" height="771" alt="CAN Testing Node V1 in Altium 3D: Teensy 4.1, CAN transceiver, power switch and screw terminals" loading="lazy"></button><figcaption>CAN Testing Node V1 in Altium 3D: Teensy 4.1, CAN transceiver, power switch and screw terminals</figcaption></figure>
+<figure><button type="button" class="zoom" aria-label="Enlarge: Board layout in Altium"><img src="img/can-2d.jpg" width="489" height="736" alt="Board layout in Altium" loading="lazy"></button><figcaption>Board layout in Altium</figcaption></figure>
+<figure><button type="button" class="zoom" aria-label="Enlarge: Power schematic: 12 V in, LMR51625 buck converter, switch between USB 5 V and the regulated supply"><img src="img/can-sch-power.jpg" width="1048" height="478" alt="Power schematic: 12 V in, LMR51625 buck converter, switch between USB 5 V and the regulated supply" loading="lazy"></button><figcaption>Power schematic: 12 V in, LMR51625 buck converter, switch between USB 5 V and the regulated supply</figcaption></figure>
+<figure><button type="button" class="zoom" aria-label="Enlarge: Teensy 4.1 schematic with CAN TX/RX test points and status LEDs"><img src="img/can-sch-mcu.jpg" width="592" height="508" alt="Teensy 4.1 schematic with CAN TX/RX test points and status LEDs" loading="lazy"></button><figcaption>Teensy 4.1 schematic with CAN TX/RX test points and status LEDs</figcaption></figure>
+<figure><button type="button" class="zoom" aria-label="Enlarge: Reviewing the earlier layout in Altium Designer"><img src="img/can-altium.jpg" width="1050" height="1400" alt="Reviewing the earlier layout in Altium Designer" loading="lazy"></button><figcaption>Reviewing the earlier layout in Altium Designer</figcaption></figure>
+</div><div class="nav2"><button type="button" class="prev" aria-label="Previous image">‹</button><button type="button" class="next" aria-label="Next image">›</button></div></div>
+<!-- <div class="pb"><div><h4>What I did</h4><ul>
+<li>Designed the schematic and layout: microcontroller, high-speed CAN transceiver, and a synchronous buck converter taking 4.3–60 V input.</li>
+<li>Specified a 400 V-rated screw terminal for high-current input wiring and followed JLCPCB manufacturing rules.</li>
+<li>Reviewed the full design against component datasheets before release, catching component and footprint errors before the board was built.</li>
+<li>Prototyped a Raspberry Pi setup to make CAN testing more modular.</li>
+</ul></div><div> -->
+<ul class="chips"><li>Schematic capture</li><li>PCB layout</li><li>CAN bus</li><li>Buck converter</li><li>DFM</li></ul>
+</div></div>
+</article>
+
+<article class="proj" id="altcam">
+<div class="ph"><div><h3>CAM stack, drawn by hand in Altium</h3>
+<p class="sum">My own Altium version of the 2×2 CAM stack: a power board and an Arduino Mega shield. The shield switches program and search voltages onto the CAM chip's search lines and precharges its two match lines for the Mega's ADC to read.</p></div>
+<dl class="meta"><dt>Tool</dt><dd>Altium Designer</dd><dt>Boards</dt><dd>Power board + Mega shield</dd><dt>Status</dt><dd>Draft, December 2026</dd></dl></div>
+<div class="strip-w"><div class="strip">
+<figure><button type="button" class="zoom" aria-label="Enlarge: Mega shield in 3D: four ADG1204 switches, precharge transistors and long-tail headers"><img src="img/altcam-shield-3d.jpg" width="1009" height="556" alt="Mega shield in 3D: four ADG1204 switches, precharge transistors and long-tail headers" loading="lazy"></button><figcaption>Mega shield in 3D: four ADG1204 switches, precharge transistors and long-tail headers</figcaption></figure>
+<figure><button type="button" class="zoom" aria-label="Enlarge: Shield layout"><img src="img/altcam-shield-2d.jpg" width="912" height="508" alt="Shield layout" loading="lazy"></button><figcaption>Shield layout</figcaption></figure>
+<figure><button type="button" class="zoom" aria-label="Enlarge: Shield schematic: four ADG1204 switches drive SL1, SL1bar, SL2 and SL2bar; BSS84 precharge on ML1 and ML2; Mega 2560 header"><img src="img/altcam-sch.jpg" width="946" height="759" alt="Shield schematic: four ADG1204 switches drive SL1, SL1bar, SL2 and SL2bar; BSS84 precharge on ML1 and ML2; Mega 2560 header" loading="lazy"></button><figcaption>Shield schematic: four ADG1204 switches drive SL1, SL1bar, SL2 and SL2bar; BSS84 precharge on ML1 and ML2; Mega 2560 header</figcaption></figure>
+<figure><button type="button" class="zoom" aria-label="Enlarge: Power board in 3D"><img src="img/altcam-power-3d.jpg" width="808" height="489" alt="Power board in 3D" loading="lazy"></button><figcaption>Power board in 3D</figcaption></figure>
+<figure><button type="button" class="zoom" aria-label="Enlarge: Power board layout: barrel jack, fuse and protection FET, trim pots, regulators and the output header"><img src="img/altcam-power-2d.jpg" width="801" height="445" alt="Power board layout: barrel jack, fuse and protection FET, trim pots, regulators and the output header" loading="lazy"></button><figcaption>Power board layout: barrel jack, fuse and protection FET, trim pots, regulators and the output header</figcaption></figure>
+</div><div class="nav2"><button type="button" class="prev" aria-label="Previous image">‹</button><button type="button" class="next" aria-label="Next image">›</button></div></div>
+<!-- <div class="pb"><div><h4>What I did</h4><ul>
+<li>Drew the shield schematic: one ADG1204 per search line, with PLACE/SEARCH, EN and data lines from the Mega picking ±VPROG or ±VSEARCH.</li>
+<li>Added BSS84 switches that precharge each match line to VPRE, with a 100 nF load capacitor, then hand off to the Mega's analog inputs.</li>
+<li>Brought the supply levels in through a 16-pin connector from the power board, and laid out both boards in Altium.</li>
+</ul></div><div> -->
+<ul class="chips"><li>Altium</li><li>Schematic capture</li><li>PCB layout</li><li>Analog switches</li></ul></div></div>
+</article>
+
+<article class="proj" id="drone">
+<div class="ph"><div><h3>Long-range drone communication</h3>
+<p class="sum">A self-directed summer project to understand how a drone's control and data links work, and to send it commands over long distances with low-power LoRa radios and the Meshtastic mesh network instead of a short-range controller.</p></div>
+<dl class="meta"><dt>Type</dt><dd>Personal project</dd><dt>When</dt><dd>Summer 2026</dd><dt>Tools</dt><dd>LoRa, Meshtastic, Arduino, WSL, Git</dd></dl></div>
+<div class="strip-w"><div class="strip">
+<figure><button type="button" class="zoom" aria-label="Enlarge: The quadcopter frame"><img src="img/drone.jpg" width="1050" height="1400" alt="The quadcopter frame" loading="lazy"></button><figcaption>The quadcopter frame</figcaption></figure>
+<figure><button type="button" class="zoom" aria-label="Enlarge: LoRa radio module with antenna"><img src="img/lora.jpg" width="1050" height="1400" alt="LoRa radio module with antenna" loading="lazy"></button><figcaption>LoRa radio module with antenna</figcaption></figure>
+<figure><button type="button" class="zoom" aria-label="Enlarge: Bench-testing radio links on an Arduino"><img src="img/lora-bench.jpg" width="1050" height="1400" alt="Bench-testing radio links on an Arduino" loading="lazy"></button><figcaption>Bench-testing radio links on an Arduino</figcaption></figure>
+<figure><button type="button" class="zoom" aria-label="Enlarge: Printing lattice test pieces for a Luneburg lens antenna"><img src="img/lune-print.jpg" width="1050" height="1400" alt="Printing lattice test pieces for a Luneburg lens antenna" loading="lazy"></button><figcaption>Printing lattice test pieces for a Luneburg lens antenna</figcaption></figure>
+<figure><button type="button" class="zoom" aria-label="Enlarge: Printed lattice spheres and samples"><img src="img/lune-parts.jpg" width="1050" height="1400" alt="Printed lattice spheres and samples" loading="lazy"></button><figcaption>Printed lattice spheres and samples</figcaption></figure>
+</div><div class="nav2"><button type="button" class="prev" aria-label="Previous image">‹</button><button type="button" class="next" aria-label="Next image">›</button></div></div>
+<!-- <div class="pb"><div><h4>What I did</h4><ul>
+<li>Studied how a drone's control and telemetry links carry information.</li>
+<li>Experimented with LoRa radios and Meshtastic to relay commands over long-range, low-power links.</li>
+<li>Explored automating the drone's flight instead of piloting it by hand.</li> -->
+</ul></div><div><ul class="chips"><li>Wireless</li><li>LoRa</li><li>Mesh networking</li><li>Linux</li></ul></div></div>
+</article>
+
+<article class="proj" id="ece110">
+<div class="ph"><div><h3>Autonomous multi-robot sensing system</h3>
+<p class="sum">The ECE 110L capstone, “Pratt Wars”: three robots follow a line, sense hidden properties, share results over XBee and decide together how to celebrate. My subsystem was RFID sensing of a target's simulated RF shielding.</p></div>
+<dl class="meta"><dt>Course</dt><dd>ECE 110L, Duke</dd><dt>When</dt><dd>Spring 2026, 6 weeks</dd><dt>Team</dt><dd>3 people</dd><dt>Platform</dt><dd>CX-Bot (ATmega2560), XBee, LCD</dd></dl></div>
+<div class="strip-w"><div class="strip">
+<figure><button type="button" class="zoom" aria-label="Enlarge: The CX-Bot with sensors, XBee and LCD mounted"><img src="img/ece-bot.jpg" width="1050" height="1400" alt="The CX-Bot with sensors, XBee and LCD mounted" loading="lazy"></button><figcaption>The CX-Bot with sensors, XBee and LCD mounted</figcaption></figure>
+<figure><button type="button" class="zoom" aria-label="Enlarge: Line-following runs on the course track"><img src="img/ece-bot2.jpg" width="1050" height="1400" alt="Line-following runs on the course track" loading="lazy"></button><figcaption>Line-following runs on the course track</figcaption></figure>
+</div></div>
+<!-- <div class="pb"><div><h4>What I did</h4><ul>
+<li>Programmed QTI line following with bitwise-encoded sensor states and switch-case control, plus hash-mark waypoint detection with timed RGB LED signals.</li>
+<li>Integrated and calibrated the RFID sensor, separating valid readings from false positives.</li>
+<li>Built XBee messaging that sends my data and parses all teammates' near-simultaneous transmissions, shown live on an LCD.</li>
+<li>Summed team results against a threshold to choose between an RGB light show and a piezo song; defended the design in a one-on-one oral exam.</li>
+</ul></div><div> -->
+<div class="res"><p>Ran five live trials with no code changes allowed between runs.</p></div>
+<ul class="chips"><li>C/C++ (Arduino)</li><li>XBee</li><li>RFID</li><li>Embedded</li><li>Systems integration</li></ul></div></div>
+</article>
+</div></section>
+
+<section class="band" id="boards"><div class="wrap">
+<div class="sec-h"><h2>Agentic PCB design</h2><p>Boards from Duke's Center for Computational Evolutionary Intelligence, where I test my mentor's <a href="https://github.com/tmo324/agentic-pcb">agentic PCB flow</a>. An agent uses KiCad, LTspice/ngspice, an autorouter and field solvers through nine stages, and an evidence ledger keeps simulated results apart from measured ones. None of these boards has been built yet, nor are they perfect. They're currently just checkpoints to see how the agentic process is going. Every result below is a simulation or estimate.</p></div>
+<article class="proj" id="cam">
+<div class="ph"><div><h3>2×2 CAM test system: from a Mega stack to a slot card</h3>
+<p class="sum">Hardware to program, search and read a 2×2 content-addressable memory (CAM) chip from a laptop. The first version is a three-floor stack on an Arduino Mega: floor A for power, the Mega, then a floor C CAM shield. The second moves the same interface onto a card for the Engram slot system below.</p></div>
+<dl class="meta"><dt>Boards</dt><dd>Floor A power, floor C CAM shield, Engram CAM 2×2 card</dd><dt>Stack</dt><dd>Routed, DRC done, Gerbers exported</dd><dt>Card</dt><dd>KiCad 9 draft, 94% routed</dd><dt>Status</dt><dd>Nothing ordered</dd></dl></div>
+<div class="strip-w"><div class="strip">
+<figure><button type="button" class="zoom" aria-label="Enlarge: Floor A power board, KiCad 3D view"><img src="img/pcb-fa-3d.jpg" width="1358" height="738" alt="Floor A power board, KiCad 3D view" loading="lazy"></button><figcaption>Floor A power board, KiCad 3D view</figcaption></figure>
+<figure><button type="button" class="zoom" aria-label="Enlarge: Floor C CAM shield, KiCad 3D view"><img src="img/pcb-fc-3d.jpg" width="1409" height="755" alt="Floor C CAM shield, KiCad 3D view" loading="lazy"></button><figcaption>Floor C CAM shield, KiCad 3D view</figcaption></figure>
+<figure><button type="button" class="zoom" aria-label="Enlarge: Floor A top copper: input protection, +9 V filter and the inverter"><img src="img/pcb-fa-top.jpg" width="1600" height="856" alt="Floor A top copper: input protection, +9 V filter and the inverter" loading="lazy"></button><figcaption>Floor A top copper: input protection, +9 V filter and the inverter</figcaption></figure>
+<figure><button type="button" class="zoom" aria-label="Enlarge: Floor A bottom copper"><img src="img/pcb-fa-bot.jpg" width="1600" height="856" alt="Floor A bottom copper" loading="lazy"></button><figcaption>Floor A bottom copper</figcaption></figure>
+<figure><button type="button" class="zoom" aria-label="Enlarge: Floor C top copper"><img src="img/pcb-fc-top.jpg" width="1600" height="869" alt="Floor C top copper" loading="lazy"></button><figcaption>Floor C top copper</figcaption></figure>
+<figure><button type="button" class="zoom" aria-label="Enlarge: Floor C bottom copper"><img src="img/pcb-fc-bot.jpg" width="1600" height="869" alt="Floor C bottom copper" loading="lazy"></button><figcaption>Floor C bottom copper</figcaption></figure>
+<figure><button type="button" class="zoom" aria-label="Enlarge: Floor A schematic: input jack and fuse, ±9 V buses, inverter and post filter"><img src="img/sch-fa.jpg" width="1092" height="1556" alt="Floor A schematic: input jack and fuse, ±9 V buses, inverter and post filter" loading="lazy"></button><figcaption>Floor A schematic: input jack and fuse, ±9 V buses, inverter and post filter</figcaption></figure>
+<figure><button type="button" class="zoom" aria-label="Enlarge: Floor C sheet 2: ±16 V charge pumps and ±14 V regulators"><img src="img/sch-fc2.jpg" width="2000" height="1399" alt="Floor C sheet 2: ±16 V charge pumps and ±14 V regulators" loading="lazy"></button><figcaption>Floor C sheet 2: ±16 V charge pumps and ±14 V regulators</figcaption></figure>
+<figure><button type="button" class="zoom" aria-label="Enlarge: Floor C sheet 3: VPROG and VSEARCH references and the line drivers"><img src="img/sch-fc3.jpg" width="2000" height="1399" alt="Floor C sheet 3: VPROG and VSEARCH references and the line drivers" loading="lazy"></button><figcaption>Floor C sheet 3: VPROG and VSEARCH references and the line drivers</figcaption></figure>
+<figure><button type="button" class="zoom" aria-label="Enlarge: Floor C sheet 4: match-line precharge, readout and Mega headers"><img src="img/sch-fc4.jpg" width="2000" height="1399" alt="Floor C sheet 4: match-line precharge, readout and Mega headers" loading="lazy"></button><figcaption>Floor C sheet 4: match-line precharge, readout and Mega headers</figcaption></figure>
+<figure><button type="button" class="zoom" aria-label="Enlarge: Floor A control-loop margins over 108 corners (averaged model)"><img src="img/sim-fa-loop.jpg" width="1280" height="896" alt="Floor A control-loop margins over 108 corners (averaged model)" loading="lazy"></button><figcaption>Floor A control-loop margins over 108 corners (averaged model)</figcaption></figure>
+<figure><button type="button" class="zoom" aria-label="Enlarge: Floor A −9 V bus ripple at 100 mA over 16 ngspice corners"><img src="img/sim-fa-ripple.jpg" width="1600" height="864" alt="Floor A −9 V bus ripple at 100 mA over 16 ngspice corners" loading="lazy"></button><figcaption>Floor A −9 V bus ripple at 100 mA over 16 ngspice corners</figcaption></figure>
+<figure><button type="button" class="zoom" aria-label="Enlarge: Engram CAM 2×2 slot card, KiCad 3D view"><img src="img/eg-cam-3d.jpg" width="1321" height="669" alt="Engram CAM 2×2 slot card, KiCad 3D view" loading="lazy"></button><figcaption>Engram CAM 2×2 slot card, KiCad 3D view</figcaption></figure>
+<figure><button type="button" class="zoom" aria-label="Enlarge: CAM card top copper"><img src="img/eg-cam-top.jpg" width="1600" height="797" alt="CAM card top copper" loading="lazy"></button><figcaption>CAM card top copper</figcaption></figure>
+<figure><button type="button" class="zoom" aria-label="Enlarge: CAM card bottom copper"><img src="img/eg-cam-bot.jpg" width="1600" height="797" alt="CAM card bottom copper" loading="lazy"></button><figcaption>CAM card bottom copper</figcaption></figure>
+</div><div class="nav2"><button type="button" class="prev" aria-label="Previous image">‹</button><button type="button" class="next" aria-label="Next image">›</button></div></div>
+<div class="pb"><div><h4>Design highlights</h4><ul><li><b>Floor A (power):</b> 9 V adapter in through a 1 A fuse and reverse protection; a TPS5410 inverter makes −8.96 V for the −9 V analog bus, with a 1.6 kHz post filter.</li><li>A startup simulation showed the inductor hitting the 1.2 A switch limit, so the design moved to an inductor rated for at least 2 A.</li><li><b>Floor C (CAM shield):</b> charge pumps and LDOs make ±14 V for four ADG1204 switches, which put ±VPROG (6.95–9.45 V) or VSEARCH (1.000 V) on each search line.</li><li>Each match line is precharged through a BSS84 and read by a Mega ADC pin; Mega pins reach the switches only through 4.7 kΩ.</li><li><b>Slot card:</b> the same drive scheme on a 220 × 100 mm, 4-layer card with an RP2040 controller. VPROG tracks the slot's knob-set rails (0.900 × the rail, ±9.0 V with the knob unrotated), and LMC6482 buffers read the match lines.</li></ul></div><div><div class="res"><p>Stack simulations: −9 V bus ripple 0.19–1.01 mV pp (limit 5 mV), and all 108 loop corners keep at least 54° phase margin and 12.3 dB gain margin.</p></div><div class="res"><p>Slot card draft: 168 parts, ERC clean, 16 of 275 connections still open, mostly at the RP2040's 0.4 mm-pitch pins.</p></div><ul class="chips"><li>KiCad</li><li>ngspice</li><li>Power design</li><li>Analog switches</li><li>Mixed-signal</li></ul></div></div>
+</article>
+<article class="proj" id="engram">
+<div class="ph"><div><h3>Engram slot system: a main board with PCIe-style slots</h3>
+<p class="sum">One main board with power and an Arduino Mega, and PCIe-style slots that take upright cards, so each memory chip gets its own card. Only 3.3 V digital signals and power cross a slot; every DAC, amplifier and ADC sits on the card next to its chip. Cards: VMX 1032 for vector-matrix multiplication on a 32 × 32 memristor crossbar, FCX 1016 for a 16 × 16 FlashCAM chip, the CAM 2×2 card above, and a resistor-crossbar test card.</p></div>
+<dl class="meta"><dt>Main board</dt><dd>Rev B: 240 × 150 mm, 2 slots; rev C: 240 × 250 mm, 4 slots</dd><dt>Cards</dt><dd>220 × 100 mm, 4 layers, x16 card edge</dd><dt>Status</dt><dd>Rev B and chip cards: DRC 0 errors; rev C drafts in progress</dd></dl></div>
+<div class="strip-w"><div class="strip">
+<figure><button type="button" class="zoom" aria-label="Enlarge: The first round: main board and two chip cards, all wired"><img src="img/eg-slide-system.jpg" width="1467" height="825" alt="The first round: main board and two chip cards, all wired" loading="lazy"></button><figcaption>The first round: main board and two chip cards, all wired</figcaption></figure>
+<figure><button type="button" class="zoom" aria-label="Enlarge: BACKBONE 1002 rev B main board, 3D"><img src="img/eg-bb-3d.jpg" width="1600" height="1016" alt="BACKBONE 1002 rev B main board, 3D" loading="lazy"></button><figcaption>BACKBONE 1002 rev B main board, 3D</figcaption></figure>
+<figure><button type="button" class="zoom" aria-label="Enlarge: Rev B blocks: 12 V input, −12 V and 3.3 V supplies, Mega pins, two slots with their own power switches"><img src="img/eg-slide-bb.jpg" width="1467" height="825" alt="Rev B blocks: 12 V input, −12 V and 3.3 V supplies, Mega pins, two slots with their own power switches" loading="lazy"></button><figcaption>Rev B blocks: 12 V input, −12 V and 3.3 V supplies, Mega pins, two slots with their own power switches</figcaption></figure>
+<figure><button type="button" class="zoom" aria-label="Enlarge: Rev C main board (four slots) top copper, KiCad 9 draft"><img src="img/eg-bbc-top.jpg" width="1567" height="1600" alt="Rev C main board (four slots) top copper, KiCad 9 draft" loading="lazy"></button><figcaption>Rev C main board (four slots) top copper, KiCad 9 draft</figcaption></figure>
+<figure><button type="button" class="zoom" aria-label="Enlarge: Rev C bottom copper"><img src="img/eg-bbc-bot.jpg" width="1567" height="1600" alt="Rev C bottom copper" loading="lazy"></button><figcaption>Rev C bottom copper</figcaption></figure>
+<figure><button type="button" class="zoom" aria-label="Enlarge: VMX 1032 crossbar card, 3D"><img src="img/eg-vmx-3d.jpg" width="1600" height="813" alt="VMX 1032 crossbar card, 3D" loading="lazy"></button><figcaption>VMX 1032 crossbar card, 3D</figcaption></figure>
+<figure><button type="button" class="zoom" aria-label="Enlarge: VMX 1032 blocks: controller, analog supplies, 32 word-line DACs, socket, bit-line switches, current amplifiers, ADCs"><img src="img/eg-slide-vmx.jpg" width="1467" height="825" alt="VMX 1032 blocks: controller, analog supplies, 32 word-line DACs, socket, bit-line switches, current amplifiers, ADCs" loading="lazy"></button><figcaption>VMX 1032 blocks: controller, analog supplies, 32 word-line DACs, socket, bit-line switches, current amplifiers, ADCs</figcaption></figure>
+<figure><button type="button" class="zoom" aria-label="Enlarge: VMX 1032 simulated amplifier step: settles in 0.32 ms with no ringing"><img src="img/eg-slide-vmx-wave.jpg" width="1467" height="825" alt="VMX 1032 simulated amplifier step: settles in 0.32 ms with no ringing" loading="lazy"></button><figcaption>VMX 1032 simulated amplifier step: settles in 0.32 ms with no ringing</figcaption></figure>
+<figure><button type="button" class="zoom" aria-label="Enlarge: FCX 1016 FlashCAM card, 3D"><img src="img/eg-fcx-3d.jpg" width="1600" height="813" alt="FCX 1016 FlashCAM card, 3D" loading="lazy"></button><figcaption>FCX 1016 FlashCAM card, 3D</figcaption></figure>
+<figure><button type="button" class="zoom" aria-label="Enlarge: FCX 1016 blocks around the chip socket"><img src="img/eg-slide-fcx.jpg" width="1467" height="825" alt="FCX 1016 blocks around the chip socket" loading="lazy"></button><figcaption>FCX 1016 blocks around the chip socket</figcaption></figure>
+<figure><button type="button" class="zoom" aria-label="Enlarge: FCX 1016 simulations: match-line discharge and search-driver step"><img src="img/eg-slide-fcx-wave.jpg" width="1467" height="825" alt="FCX 1016 simulations: match-line discharge and search-driver step" loading="lazy"></button><figcaption>FCX 1016 simulations: match-line discharge and search-driver step</figcaption></figure>
+<figure><button type="button" class="zoom" aria-label="Enlarge: XBAR 4×4 resistor-crossbar test card, KiCad 3D view"><img src="img/eg-xbar-3d.jpg" width="1321" height="669" alt="XBAR 4×4 resistor-crossbar test card, KiCad 3D view" loading="lazy"></button><figcaption>XBAR 4×4 resistor-crossbar test card, KiCad 3D view</figcaption></figure>
+<figure><button type="button" class="zoom" aria-label="Enlarge: Test card top copper: 32 socketed weights on the right"><img src="img/eg-xbar-top.jpg" width="1600" height="797" alt="Test card top copper: 32 socketed weights on the right" loading="lazy"></button><figcaption>Test card top copper: 32 socketed weights on the right</figcaption></figure>
+<figure><button type="button" class="zoom" aria-label="Enlarge: Test card bottom copper"><img src="img/eg-xbar-bot.jpg" width="1600" height="797" alt="Test card bottom copper" loading="lazy"></button><figcaption>Test card bottom copper</figcaption></figure>
+</div><div class="nav2"><button type="button" class="prev" aria-label="Previous image">‹</button><button type="button" class="next" aria-label="Next image">›</button></div></div>
+<div class="pb"><div><h4>Design highlights</h4><ul><li><b>Slot contract:</b> standard x16 card edge (164 contacts) with PCIe-compatible power pins; a slot gets 3.3 V only once a card is detected and ±12 V only after it reports a valid identity.</li><li><b>Rev C main board:</b> four slots, each with a knob: unrotated gives ±10.0 V, turning it lowers both rails toward 0 through LT3045/LT3094 regulators driven from a shared REF5025.</li><li><b>VMX 1032:</b> five DAC60508 chips drive all 32 word lines (0–2.5 V), 16 OPA4192 current amplifiers (47 kΩ, 3.4 kHz) read the bit lines, and two 24-bit ADS131M08 ADCs sample all 16 outputs at once.</li><li><b>FCX 1016:</b> nine TMUX6234 switches put ±8 V (program, erase) or ±1 V (search) on 32 search lines; 16 match lines are precharged, captured on 100 nF and sampled at 31.25 kSPS.</li><li><b>XBAR 4×4 test card:</b> 32 socketed resistors form a differential crossbar with known weights, ±2.5 V row drive and ±2.56 mA column readout, to check the main board and the CAM card's measurement chain.</li></ul></div><div><div class="res"><p>Rev B main board and both chip cards: KiCad rule check 0 errors and 0 open connections, netlists match the schematics. Amplifier noise on VMX 1032 is estimated at about 25 times below one current step.</p></div><div class="res"><p>Rev C drafts (KiCad 9 fallback tools): main board 79% routed, test card 96% routed, with the open items listed for a KiCad 10 re-run. Nothing is ordered.</p></div><ul class="chips"><li>KiCad</li><li>System architecture</li><li>Card-edge design</li><li>Low-current analog</li><li>ngspice</li></ul></div></div>
+</article>
+<article class="proj" id="tcspi">
+<div class="ph"><div><h3>Thermocouple-to-SPI module</h3>
+<p class="sum">A small module that reads any of eight thermocouple types and hands the temperature to a host over SPI, with cold-junction compensation on board. The flow took it all the way from written requirements to fabrication files.</p></div>
+<dl class="meta"><dt>Board</dt><dd>25 × 36 mm, 2 layers</dd><dt>Parts</dt><dd>27 parts, 19 nets</dd><dt>Checks</dt><dd>ERC 0, DRC 0, schematic parity</dd><dt>BOM</dt><dd>$7.99 at qty 1</dd></dl></div>
+<div class="strip-w"><div class="strip">
+<figure><button type="button" class="zoom" aria-label="Enlarge: KiCad 3D view"><img src="img/pcb-tc-3d.jpg" width="648" height="895" alt="KiCad 3D view" loading="lazy"></button><figcaption>KiCad 3D view</figcaption></figure>
+<figure><button type="button" class="zoom" aria-label="Enlarge: Top copper"><img src="img/pcb-tc-top.jpg" width="1093" height="1600" alt="Top copper" loading="lazy"></button><figcaption>Top copper</figcaption></figure>
+<figure><button type="button" class="zoom" aria-label="Enlarge: Bottom copper with pin legend"><img src="img/pcb-tc-bot.jpg" width="1093" height="1600" alt="Bottom copper with pin legend" loading="lazy"></button><figcaption>Bottom copper with pin legend</figcaption></figure>
+<figure><button type="button" class="zoom" aria-label="Enlarge: Schematic: input filter, MAX31856, 3.3 V regulator and logic-level buffers"><img src="img/sch-tc.jpg" width="2000" height="1552" alt="Schematic: input filter, MAX31856, 3.3 V regulator and logic-level buffers" loading="lazy"></button><figcaption>Schematic: input filter, MAX31856, 3.3 V regulator and logic-level buffers</figcaption></figure>
+<figure><button type="button" class="zoom" aria-label="Enlarge: ngspice AC sweep of the thermocouple input filter"><img src="img/sim-tc-filter.jpg" width="1200" height="720" alt="ngspice AC sweep of the thermocouple input filter" loading="lazy"></button><figcaption>ngspice AC sweep of the thermocouple input filter</figcaption></figure>
+<figure><button type="button" class="zoom" aria-label="Enlarge: Worst-case heat map: 0.22 W in the regulator"><img src="img/sim-tc-thermal.jpg" width="630" height="840" alt="Worst-case heat map: 0.22 W in the regulator" loading="lazy"></button><figcaption>Worst-case heat map: 0.22 W in the regulator</figcaption></figure>
+</div><div class="nav2"><button type="button" class="prev" aria-label="Previous image">‹</button><button type="button" class="next" aria-label="Next image">›</button></div></div>
+<div class="pb"><div><h4>Design highlights</h4><ul><li>MAX31856 converter: types B, E, J, K, N, R, S, T, 19-bit resolution, 50/60 Hz rejection; chosen after ruling out five alternatives.</li><li>AP7361C regulator gives the host a 3.3 V pin at up to ~100 mA from a 3.3–5 V supply.</li><li>Input filter corner of 4.6 kHz (3.06 kHz with a 50 Ω cable) inside the 1–20 kHz target; common-mode noise down 43.8 dB at 10 MHz.</li><li>A 2D heat-flow model kept the cold-junction error from regulator heating to 0.021–0.092 °C.</li></ul></div><div><div class="res"><p>Cold-junction error budget: 0.90 °C against a 1 °C limit. 24 of 26 requirements pass by datasheet or analysis; the two deviations (size and low-input 3.3 V) are written down.</p></div><ul class="chips"><li>KiCad</li><li>ngspice</li><li>Thermal model</li><li>Mixed-signal</li></ul></div></div>
+</article>
+<article class="proj" id="fca">
+<div class="ph"><div><h3>Flight controller A</h3>
+<p class="sum">A compact flight controller for a drone: STM32F405 processor, IMU, barometer, magnetometer and flash, with CAN and USB. An engineering proposal generated from a Python circuit description, routed on four layers.</p></div>
+<dl class="meta"><dt>Board</dt><dd>36 × 36 mm, 4 layers</dd><dt>Layout</dt><dd>468 pads, 325 vias, 1,568 track segments</dd><dt>Status</dt><dd>Engineering proposal, not released</dd></dl></div>
+<div class="strip-w"><div class="strip">
+<figure><button type="button" class="zoom" aria-label="Enlarge: KiCad 3D view"><img src="img/pcb-fca-3d.jpg" width="882" height="819" alt="KiCad 3D view" loading="lazy"></button><figcaption>KiCad 3D view</figcaption></figure>
+<figure><button type="button" class="zoom" aria-label="Enlarge: Top copper: STM32F405 in the centre, header field at the bottom"><img src="img/pcb-fca-top.jpg" width="1600" height="1593" alt="Top copper: STM32F405 in the centre, header field at the bottom" loading="lazy"></button><figcaption>Top copper: STM32F405 in the centre, header field at the bottom</figcaption></figure>
+<figure><button type="button" class="zoom" aria-label="Enlarge: Bottom copper"><img src="img/pcb-fca-bot.jpg" width="1600" height="1593" alt="Bottom copper" loading="lazy"></button><figcaption>Bottom copper</figcaption></figure>
+<figure><button type="button" class="zoom" aria-label="Enlarge: Schematic excerpt: STM32F405, sensors, flash, CAN and power ICs"><img src="img/sch-fca.jpg" width="2200" height="356" alt="Schematic excerpt: STM32F405, sensors, flash, CAN and power ICs" loading="lazy"></button><figcaption>Schematic excerpt: STM32F405, sensors, flash, CAN and power ICs</figcaption></figure>
+</div><div class="nav2"><button type="button" class="prev" aria-label="Previous image">‹</button><button type="button" class="next" aria-label="Next image">›</button></div></div>
+<div class="pb"><div><h4>Design highlights</h4><ul><li>Sensors: ICM-42688-P IMU, LPS22DF barometer and LIS2MDL magnetometer, plus 128 Mbit W25Q128 flash for logs.</li><li>Two TCAN330 CAN transceivers, USB micro-B with ESD protection, and a U.FL antenna connector.</li><li>Power from two TPS62160 buck converters and a TLV757 LDO, with SMAJ11A surge protection.</li><li>Solder jumpers for configuration, a through-hole header field along one edge, and four corner mounting holes.</li></ul></div><div><ul class="chips"><li>KiCad</li><li>STM32</li><li>4-layer</li><li>Sensors</li></ul></div></div>
+</article>
+</div></section>
+
+<section class="band" id="design"><div class="wrap">
+<div class="sec-h"><h2>Design projects</h2><p>Human-centered design for a real client at Duke, and a microgravity insect habitat for NASA HUNCH.</p></div>
+
+<article class="proj" id="egr">
+<div class="ph"><div><h3>J.A.C.K. Squad: hands-free distance measuring for wheelchair users</h3>
+<p class="sum">Duke's Director of Physical Accessibility measures campus paths with a rolling wheel that takes a hand off his wheelchair. We designed a clamp-on IMU device that measures distance hands-free and starts and stops from a phone.</p></div>
+<dl class="meta"><dt>Course</dt><dd>EGR 101, Duke</dd><dt>When</dt><dd>Fall 2025</dd><dt>Team</dt><dd>Juan Varela, Anthony Zhang, Chloe Saxonhouse, Karen Hu</dd><dt>Advisor</dt><dd>Dr. Jokerst</dd></dl></div>
+<div class="strip-w"><div class="strip">
+<figure><button type="button" class="zoom" aria-label="Enlarge: Testing the prototype on a wheelchair with the client&#x27;s measurement use case"><img src="img/egr-test.jpg" width="1050" height="1400" alt="Testing the prototype on a wheelchair with the client&#x27;s measurement use case" loading="lazy"></button><figcaption>Testing the prototype on a wheelchair with the client&#x27;s measurement use case</figcaption></figure>
+<figure><button type="button" class="zoom" aria-label="Enlarge: Clamp-mounted, sealed enclosure on the wheel"><img src="img/egr-wheel.jpg" width="1050" height="1400" alt="Clamp-mounted, sealed enclosure on the wheel" loading="lazy"></button><figcaption>Clamp-mounted, sealed enclosure on the wheel</figcaption></figure>
+<figure><button type="button" class="zoom" aria-label="Enlarge: Printed enclosure and the protoboard"><img src="img/egr-enclosure.jpg" width="1050" height="1400" alt="Printed enclosure and the protoboard" loading="lazy"></button><figcaption>Printed enclosure and the protoboard</figcaption></figure>
+<figure><button type="button" class="zoom" aria-label="Enlarge: ESP32-C3 protoboard after the first board failed before testing"><img src="img/egr-esp32.jpg" width="787" height="1400" alt="ESP32-C3 protoboard after the first board failed before testing" loading="lazy"></button><figcaption>ESP32-C3 protoboard after the first board failed before testing</figcaption></figure>
+<figure><button type="button" class="zoom" aria-label="Enlarge: Early breadboard of the IMU circuit"><img src="img/egr-breadboard.jpg" width="1050" height="1400" alt="Early breadboard of the IMU circuit" loading="lazy"></button><figcaption>Early breadboard of the IMU circuit</figcaption></figure>
+</div><div class="nav2"><button type="button" class="prev" aria-label="Previous image">‹</button><button type="button" class="next" aria-label="Next image">›</button></div></div>
+<!-- <div class="pb"><div><h4>What I did</h4><ul>
+<li>Ran a 20-question client interview and turned it into constraints: under 2.26 kg, ±3 cm over 150 m, ramps to gravel, a $20–100 budget.</li>
+<li>Split the problem into five functions and combined ideas into 28 concepts with a morphological chart.</li>
+<li>Narrowed 28 → 8 → 4 → 1 with Pugh screening and weighted scoring (measuring 35%, size 25%, lifespan 20%, battery 15%, water resistance 5%), then re-scored after a design review.</li>
+<li>Soldered the ESP32 protoboard prototype and swapped to an ESP32-C3 when the first board failed; tracked tasks in Trello.</li>
+</ul></div><div> -->
+<div class="res"><p>The chosen design scored 4.5 / 5 weighted, against 3.25 and 2.5 for the runners-up.</p></div>
+<ul class="chips"><li>Client interviews</li><li>Pugh matrices</li><li>IMU</li><li>ESP32</li><li>Soldering</li></ul></div></div>
+</article>
+
+<article class="proj" id="insect">
+<div class="ph"><div><h3>Insect NanoLab for the International Space Station</h3>
+<p class="sum">NASA HUNCH asked for a self-contained habitat that keeps insects alive for 30 days on the ISS, inside a 10 × 10 × 20 cm NanoLab, with no human help after launch. Our design houses Madagascar hissing cockroaches beside a sealed electronics bay.</p></div>
+<dl class="meta"><dt>School</dt><dd>Grafton High School, advisor Olimpia Stein</dd><dt>When</dt><dd>Fall 2022 – Winter 2023</dd><dt>Team</dt><dd>Daniel Dinh, Karen Hu, Meggie Land, Malikah Traore</dd><dt>Result</dt><dd>NASA HUNCH semifinalist</dd></dl></div>
+<div class="strip-w"><div class="strip">
+<figure><button type="button" class="zoom" aria-label="Enlarge: Inventor model: insect compartment, divider and hardware bay"><img src="img/insect-cad.jpg" width="623" height="528" alt="Inventor model: insect compartment, divider and hardware bay" loading="lazy"></button><figcaption>Inventor model: insect compartment, divider and hardware bay</figcaption></figure>
+<figure><button type="button" class="zoom" aria-label="Enlarge: Slide-in lid with no fasteners for insects to exploit"><img src="img/insect-exploded.jpg" width="573" height="472" alt="Slide-in lid with no fasteners for insects to exploit" loading="lazy"></button><figcaption>Slide-in lid with no fasteners for insects to exploit</figcaption></figure>
+<figure><button type="button" class="zoom" aria-label="Enlarge: Printed prototype, 97 × 97 × 197 mm"><img src="img/insect-box.jpg" width="1400" height="788" alt="Printed prototype, 97 × 97 × 197 mm" loading="lazy"></button><figcaption>Printed prototype, 97 × 97 × 197 mm</figcaption></figure>
+<figure><button type="button" class="zoom" aria-label="Enlarge: Raspberry Pi Zero, SparkFun qwiic pHAT, environmental sensor and NoIR camera"><img src="img/insect-hw.jpg" width="787" height="1400" alt="Raspberry Pi Zero, SparkFun qwiic pHAT, environmental sensor and NoIR camera" loading="lazy"></button><figcaption>Raspberry Pi Zero, SparkFun qwiic pHAT, environmental sensor and NoIR camera</figcaption></figure>
+<figure><button type="button" class="zoom" aria-label="Enlarge: Our project poster"><img src="img/insect-poster.jpg" width="1400" height="906" alt="Our project poster" loading="lazy"></button><figcaption>Our project poster</figcaption></figure>
+</div><div class="nav2"><button type="button" class="prev" aria-label="Previous image">‹</button><button type="button" class="next" aria-label="Next image">›</button></div></div>
+<!-- <div class="pb"><div><h4>What I did</h4><ul>
+<li>Led species research across 15+ criteria and chose hissing cockroaches with entomologist Prof. Jurat-Fuentes (University of Tennessee): they give live birth, so there are no free-floating eggs in microgravity.</li>
+<li>Designed the enclosure in CAD, moving from snap-fits to a fastener-free slide-in lid and a divider that keeps insects away from electronics.</li>
+<li>Designed CO₂ removal: a syringe piston pump pushing air through a bagged zeolite molecular-sieve filter.</li>
+<li>Set up the Pi, sensors and camera, streamed CO₂, temperature and humidity to a Cayenne dashboard, and wrote a 30-day camera script when MotionEyeOS failed.</li>
+</ul></div><div> -->
+<ul class="chips"><li>Autodesk Inventor</li><li>Raspberry Pi</li><li>Life support</li><li>Requirements</li><li>Prototyping</li></ul></div></div>
+</article>
+</div></section>
+
+<style>
+.cad{background:var(--paper)}
+.cadp{padding-block:22px;border-top:1px solid var(--line)}
+.cadp:first-of-type{border-top:0;padding-top:0}
+.cadh{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:8px 40px;align-items:baseline;margin-bottom:14px}
+.cadh h3{font-size:clamp(22px,2.4vw,28px);font-weight:800}
+.cadh p{margin:0;color:var(--mute);max-width:66ch}
+.cad .strip{--h:clamp(190px,22vw,280px)}
+.cad .strip figcaption{color:var(--mute);opacity:1}
+@media(max-width:760px){.cadh{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band cad" id="cad"><div class="wrap">
+<div class="sec-h"><h2>CAD &amp; engineering drawing</h2><p>Two years of Engineering Drawing &amp; Design at Grafton High School in Autodesk Inventor, ending in the Inventor Certified User exam. Each project below starts with its exploded view where it has one, then the drawing sheets and part models.</p></div>
+<article class="cadp"><div class="cadh"><h3>Robot gripper</h3><p>A linkage-driven gripper: an actuator pushes a control arm, and swing arms close two jaws in parallel. Shown from my Inventor models.</p></div>
+<div class="strip-w"><div class="strip">
+<figure><button type="button" class="zoom" aria-label="Enlarge: Gripper assembly: actuator, control arm, swing arms and jaws"><img src="img/gr-assy.jpg" width="512" height="512" alt="Gripper assembly: actuator, control arm, swing arms and jaws" loading="lazy"></button><figcaption>Gripper assembly: actuator, control arm, swing arms and jaws</figcaption></figure>
+<figure><button type="button" class="zoom" aria-label="Enlarge: Base component"><img src="img/gr-base.jpg" width="512" height="512" alt="Base component" loading="lazy"></button><figcaption>Base component</figcaption></figure>
+<figure><button type="button" class="zoom" aria-label="Enlarge: Control arm"><img src="img/gr-control.jpg" width="512" height="512" alt="Control arm" loading="lazy"></button><figcaption>Control arm</figcaption></figure>
+<figure><button type="button" class="zoom" aria-label="Enlarge: Swing arm"><img src="img/gr-swing.jpg" width="512" height="512" alt="Swing arm" loading="lazy"></button><figcaption>Swing arm</figcaption></figure>
+<figure><button type="button" class="zoom" aria-label="Enlarge: Actuator"><img src="img/gr-actuator.jpg" width="512" height="512" alt="Actuator" loading="lazy"></button><figcaption>Actuator</figcaption></figure>
+<figure><button type="button" class="zoom" aria-label="Enlarge: Gripper jaw"><img src="img/gr-jaw.jpg" width="512" height="512" alt="Gripper jaw" loading="lazy"></button><figcaption>Gripper jaw</figcaption></figure>
+</div><div class="nav2"><button type="button" class="prev" aria-label="Previous image">‹</button><button type="button" class="next" aria-label="Next image">›</button></div></div></article>
+<article class="cadp"><div class="cadh"><h3>Angry Bird mini car (W18)</h3><p>A seven-sheet drawing set for a 3D-printed mini car: assembly, exploded view with parts list, section views, and a drawing for every part.</p></div>
+<div class="strip-w"><div class="strip">
+<figure><button type="button" class="zoom" aria-label="Enlarge: Exploded view with balloons and parts list"><img src="img/bird-exploded.jpg" width="1400" height="1082" alt="Exploded view with balloons and parts list" loading="lazy"></button><figcaption>Exploded view with balloons and parts list</figcaption></figure>
+<figure><button type="button" class="zoom" aria-label="Enlarge: Assembly views with overall dimensions"><img src="img/bird-assy.jpg" width="1400" height="1082" alt="Assembly views with overall dimensions" loading="lazy"></button><figcaption>Assembly views with overall dimensions</figcaption></figure>
+<figure><button type="button" class="zoom" aria-label="Enlarge: Section A-A and detail views of the bird top"><img src="img/bird-section.jpg" width="1400" height="1082" alt="Section A-A and detail views of the bird top" loading="lazy"></button><figcaption>Section A-A and detail views of the bird top</figcaption></figure>
+<figure><button type="button" class="zoom" aria-label="Enlarge: Chassis drawing"><img src="img/bird-chassis.jpg" width="1400" height="1082" alt="Chassis drawing" loading="lazy"></button><figcaption>Chassis drawing</figcaption></figure>
+<figure><button type="button" class="zoom" aria-label="Enlarge: Wheel with axle"><img src="img/bird-axle.jpg" width="1400" height="1082" alt="Wheel with axle" loading="lazy"></button><figcaption>Wheel with axle</figcaption></figure>
+<figure><button type="button" class="zoom" aria-label="Enlarge: Wheel, with section B-B at 5:1"><img src="img/bird-wheel.jpg" width="1400" height="1082" alt="Wheel, with section B-B at 5:1" loading="lazy"></button><figcaption>Wheel, with section B-B at 5:1</figcaption></figure>
+</div><div class="nav2"><button type="button" class="prev" aria-label="Previous image">‹</button><button type="button" class="next" aria-label="Next image">›</button></div></div></article>
+<article class="cadp"><div class="cadh"><h3>Nano-Probe</h3><p>A ten-sheet set for a spherical probe concept: shelled sphere, top probe, sensors and internal pump, each detailed down to 0.01 in.</p></div>
+<div class="strip-w"><div class="strip">
+<figure><button type="button" class="zoom" aria-label="Enlarge: Exploded assembly with two parts lists"><img src="img/np-exploded.jpg" width="1400" height="1082" alt="Exploded assembly with two parts lists" loading="lazy"></button><figcaption>Exploded assembly with two parts lists</figcaption></figure>
+<figure><button type="button" class="zoom" aria-label="Enlarge: Rendered assembly"><img src="img/np-sheet1.jpg" width="1400" height="1082" alt="Rendered assembly" loading="lazy"></button><figcaption>Rendered assembly</figcaption></figure>
+<figure><button type="button" class="zoom" aria-label="Enlarge: Assembly views and overall dimensions"><img src="img/np-dims.jpg" width="1400" height="1082" alt="Assembly views and overall dimensions" loading="lazy"></button><figcaption>Assembly views and overall dimensions</figcaption></figure>
+<figure><button type="button" class="zoom" aria-label="Enlarge: Shelled sphere with 12 sensor ports"><img src="img/np-sphere.jpg" width="1400" height="1082" alt="Shelled sphere with 12 sensor ports" loading="lazy"></button><figcaption>Shelled sphere with 12 sensor ports</figcaption></figure>
+<figure><button type="button" class="zoom" aria-label="Enlarge: Inner probe with section C-C at 3:1"><img src="img/np-inner.jpg" width="1400" height="1082" alt="Inner probe with section C-C at 3:1" loading="lazy"></button><figcaption>Inner probe with section C-C at 3:1</figcaption></figure>
+<figure><button type="button" class="zoom" aria-label="Enlarge: Pump housing with section E-E at 15:1"><img src="img/np-pump.jpg" width="1400" height="1082" alt="Pump housing with section E-E at 15:1" loading="lazy"></button><figcaption>Pump housing with section E-E at 15:1</figcaption></figure>
+</div><div class="nav2"><button type="button" class="prev" aria-label="Previous image">‹</button><button type="button" class="next" aria-label="Next image">›</button></div></div></article>
+<article class="cadp"><div class="cadh"><h3>Toy train</h3><p>A wooden-style toy train with magnetic hitches, linkage arms and track, built part by part and rendered.</p></div>
+<div class="strip-w"><div class="strip">
+<figure><button type="button" class="zoom" aria-label="Enlarge: Exploded train assembly in Inventor"><img src="img/train-exploded-3d.jpg" width="512" height="512" alt="Exploded train assembly in Inventor" loading="lazy"></button><figcaption>Exploded train assembly in Inventor</figcaption></figure>
+<figure><button type="button" class="zoom" aria-label="Enlarge: Rendered train on track"><img src="img/cad-train.jpg" width="1400" height="707" alt="Rendered train on track" loading="lazy"></button><figcaption>Rendered train on track</figcaption></figure>
+<figure><button type="button" class="zoom" aria-label="Enlarge: Assembly drawing: exploded view, parts list and details"><img src="img/cad-train-dwg.jpg" width="1400" height="1082" alt="Assembly drawing: exploded view, parts list and details" loading="lazy"></button><figcaption>Assembly drawing: exploded view, parts list and details</figcaption></figure>
+<figure><button type="button" class="zoom" aria-label="Enlarge: Part drawings: stack, hitch magnet, cow catcher, wheel and track"><img src="img/train-parts.jpg" width="1400" height="1082" alt="Part drawings: stack, hitch magnet, cow catcher, wheel and track" loading="lazy"></button><figcaption>Part drawings: stack, hitch magnet, cow catcher, wheel and track</figcaption></figure>
+<figure><button type="button" class="zoom" aria-label="Enlarge: Train on straight track"><img src="img/train-3d.jpg" width="512" height="512" alt="Train on straight track" loading="lazy"></button><figcaption>Train on straight track</figcaption></figure>
+<figure><button type="button" class="zoom" aria-label="Enlarge: Train body"><img src="img/train-body.jpg" width="512" height="512" alt="Train body" loading="lazy"></button><figcaption>Train body</figcaption></figure>
+<figure><button type="button" class="zoom" aria-label="Enlarge: Wheel with axle peg"><img src="img/train-wheel.jpg" width="512" height="512" alt="Wheel with axle peg" loading="lazy"></button><figcaption>Wheel with axle peg</figcaption></figure>
+</div><div class="nav2"><button type="button" class="prev" aria-label="Previous image">‹</button><button type="button" class="next" aria-label="Next image">›</button></div></div></article>
+<article class="cadp"><div class="cadh"><h3>Gumball machine</h3><p>A working gumball machine: a hopper feeds a turning pentagonal wheel, which drops gumballs onto a spiral chute.</p></div>
+<div class="strip-w"><div class="strip">
+<figure><button type="button" class="zoom" aria-label="Enlarge: Exploded assembly in Inventor"><img src="img/gum-exploded-3d.jpg" width="512" height="512" alt="Exploded assembly in Inventor" loading="lazy"></button><figcaption>Exploded assembly in Inventor</figcaption></figure>
+<figure><button type="button" class="zoom" aria-label="Enlarge: Exploded drawing with parts list"><img src="img/cad-gumball.jpg" width="1400" height="1082" alt="Exploded drawing with parts list" loading="lazy"></button><figcaption>Exploded drawing with parts list</figcaption></figure>
+<figure><button type="button" class="zoom" aria-label="Enlarge: Assembled machine"><img src="img/gum-3d.jpg" width="512" height="512" alt="Assembled machine" loading="lazy"></button><figcaption>Assembled machine</figcaption></figure>
+<figure><button type="button" class="zoom" aria-label="Enlarge: Orthographic assembly views"><img src="img/gum-views.jpg" width="1400" height="1082" alt="Orthographic assembly views" loading="lazy"></button><figcaption>Orthographic assembly views</figcaption></figure>
+<figure><button type="button" class="zoom" aria-label="Enlarge: Hopper with section E-E and detail F"><img src="img/gum-hopper.jpg" width="1400" height="1082" alt="Hopper with section E-E and detail F" loading="lazy"></button><figcaption>Hopper with section E-E and detail F</figcaption></figure>
+<figure><button type="button" class="zoom" aria-label="Enlarge: Spiral chute with section C-C and revolution data"><img src="img/gum-spiral.jpg" width="1400" height="1082" alt="Spiral chute with section C-C and revolution data" loading="lazy"></button><figcaption>Spiral chute with section C-C and revolution data</figcaption></figure>
+<figure><button type="button" class="zoom" aria-label="Enlarge: Spiral chute model"><img src="img/gum-spiral-3d.jpg" width="512" height="512" alt="Spiral chute model" loading="lazy"></button><figcaption>Spiral chute model</figcaption></figure>
+</div><div class="nav2"><button type="button" class="prev" aria-label="Previous image">‹</button><button type="button" class="next" aria-label="Next image">›</button></div></div></article>
+<article class="cadp"><div class="cadh"><h3>Shaft support and vise assembly</h3><p>A bearing, collar and cap screws on a bent base plate, drawn as an exploded set and as individual parts.</p></div>
+<div class="strip-w"><div class="strip">
+<figure><button type="button" class="zoom" aria-label="Enlarge: Exploded view in Inventor, with trails"><img src="img/ss-exploded-3d.jpg" width="512" height="512" alt="Exploded view in Inventor, with trails" loading="lazy"></button><figcaption>Exploded view in Inventor, with trails</figcaption></figure>
+<figure><button type="button" class="zoom" aria-label="Enlarge: Exploded assembly drawing"><img src="img/ss-exploded.jpg" width="1400" height="906" alt="Exploded assembly drawing" loading="lazy"></button><figcaption>Exploded assembly drawing</figcaption></figure>
+<figure><button type="button" class="zoom" aria-label="Enlarge: Shaft support assembly drawing"><img src="img/cad-shaft.jpg" width="1400" height="906" alt="Shaft support assembly drawing" loading="lazy"></button><figcaption>Shaft support assembly drawing</figcaption></figure>
+<figure><button type="button" class="zoom" aria-label="Enlarge: Vise assembly: orthographic views with parts list"><img src="img/ss-vise.jpg" width="1400" height="906" alt="Vise assembly: orthographic views with parts list" loading="lazy"></button><figcaption>Vise assembly: orthographic views with parts list</figcaption></figure>
+<figure><button type="button" class="zoom" aria-label="Enlarge: Assembled shaft support"><img src="img/ss-3d.jpg" width="512" height="512" alt="Assembled shaft support" loading="lazy"></button><figcaption>Assembled shaft support</figcaption></figure>
+<figure><button type="button" class="zoom" aria-label="Enlarge: Base plate"><img src="img/ss-base.jpg" width="1400" height="906" alt="Base plate" loading="lazy"></button><figcaption>Base plate</figcaption></figure>
+<figure><button type="button" class="zoom" aria-label="Enlarge: Bearing with section A-A"><img src="img/ss-bearing.jpg" width="1400" height="906" alt="Bearing with section A-A" loading="lazy"></button><figcaption>Bearing with section A-A</figcaption></figure>
+<figure><button type="button" class="zoom" aria-label="Enlarge: Collar"><img src="img/ss-collar.jpg" width="1400" height="906" alt="Collar" loading="lazy"></button><figcaption>Collar</figcaption></figure>
+<figure><button type="button" class="zoom" aria-label="Enlarge: Cap screw"><img src="img/ss-screw.jpg" width="1400" height="906" alt="Cap screw" loading="lazy"></button><figcaption>Cap screw</figcaption></figure>
+</div><div class="nav2"><button type="button" class="prev" aria-label="Previous image">‹</button><button type="button" class="next" aria-label="Next image">›</button></div></div></article>
+<article class="cadp"><div class="cadh"><h3>Caster</h3><p>Part drawings for a caster: top plate, axle support, axle and bushing.</p></div>
+<div class="strip-w"><div class="strip">
+<figure><button type="button" class="zoom" aria-label="Enlarge: Top plate"><img src="img/caster-plate.jpg" width="1400" height="906" alt="Top plate" loading="lazy"></button><figcaption>Top plate</figcaption></figure>
+<figure><button type="button" class="zoom" aria-label="Enlarge: Axle support"><img src="img/caster-support.jpg" width="1400" height="906" alt="Axle support" loading="lazy"></button><figcaption>Axle support</figcaption></figure>
+<figure><button type="button" class="zoom" aria-label="Enlarge: Axle with section A-A at 2:1"><img src="img/caster-axle.jpg" width="1400" height="906" alt="Axle with section A-A at 2:1" loading="lazy"></button><figcaption>Axle with section A-A at 2:1</figcaption></figure>
+<figure><button type="button" class="zoom" aria-label="Enlarge: Bushing with section A-A"><img src="img/caster-bushing.jpg" width="1400" height="906" alt="Bushing with section A-A" loading="lazy"></button><figcaption>Bushing with section A-A</figcaption></figure>
+</div><div class="nav2"><button type="button" class="prev" aria-label="Previous image">‹</button><button type="button" class="next" aria-label="Next image">›</button></div></div></article>
+<article class="cadp"><div class="cadh"><h3>Bottle and cap</h3><p>A threaded bottle and knurled cap, my first assembly drawing.</p></div>
+<div class="strip-w"><div class="strip">
+<figure><button type="button" class="zoom" aria-label="Enlarge: Exploded bottle and cap in Inventor"><img src="img/bottle-exploded-3d.jpg" width="512" height="512" alt="Exploded bottle and cap in Inventor" loading="lazy"></button><figcaption>Exploded bottle and cap in Inventor</figcaption></figure>
+<figure><button type="button" class="zoom" aria-label="Enlarge: Assembly drawing with section A-A and detail B"><img src="img/bottle-cap-dwg.jpg" width="1400" height="906" alt="Assembly drawing with section A-A and detail B" loading="lazy"></button><figcaption>Assembly drawing with section A-A and detail B</figcaption></figure>
+<figure><button type="button" class="zoom" aria-label="Enlarge: Assembled bottle"><img src="img/bottle-3d.jpg" width="512" height="512" alt="Assembled bottle" loading="lazy"></button><figcaption>Assembled bottle</figcaption></figure>
+<figure><button type="button" class="zoom" aria-label="Enlarge: Bottle body with section A-A"><img src="img/cad-bottle.jpg" width="1400" height="1082" alt="Bottle body with section A-A" loading="lazy"></button><figcaption>Bottle body with section A-A</figcaption></figure>
+<figure><button type="button" class="zoom" aria-label="Enlarge: Knurled cap with section A-A"><img src="img/cap-dwg.jpg" width="1400" height="1082" alt="Knurled cap with section A-A" loading="lazy"></button><figcaption>Knurled cap with section A-A</figcaption></figure>
+</div><div class="nav2"><button type="button" class="prev" aria-label="Previous image">‹</button><button type="button" class="next" aria-label="Next image">›</button></div></div></article>
+<article class="cadp"><div class="cadh"><h3>Scooter</h3><p>A kick scooter modeled from deck, fork, wheels and handlebar assemblies.</p></div>
+<div class="strip-w"><div class="strip">
+<figure><button type="button" class="zoom" aria-label="Enlarge: Scooter assembly"><img src="img/sc-3d.jpg" width="512" height="512" alt="Scooter assembly" loading="lazy"></button><figcaption>Scooter assembly</figcaption></figure>
+<figure><button type="button" class="zoom" aria-label="Enlarge: Assembly in Inventor"><img src="img/cad-scooter.jpg" width="708" height="509" alt="Assembly in Inventor" loading="lazy"></button><figcaption>Assembly in Inventor</figcaption></figure>
+<figure><button type="button" class="zoom" aria-label="Enlarge: Deck"><img src="img/sc-deck.jpg" width="512" height="512" alt="Deck" loading="lazy"></button><figcaption>Deck</figcaption></figure>
+<figure><button type="button" class="zoom" aria-label="Enlarge: Fork"><img src="img/sc-fork.jpg" width="512" height="512" alt="Fork" loading="lazy"></button><figcaption>Fork</figcaption></figure>
+<figure><button type="button" class="zoom" aria-label="Enlarge: Wheel assembly"><img src="img/sc-wheel.jpg" width="512" height="512" alt="Wheel assembly" loading="lazy"></button><figcaption>Wheel assembly</figcaption></figure>
+<figure><button type="button" class="zoom" aria-label="Enlarge: Handlebar assembly"><img src="img/sc-bars.jpg" width="512" height="512" alt="Handlebar assembly" loading="lazy"></button><figcaption>Handlebar assembly</figcaption></figure>
+<figure><button type="button" class="zoom" aria-label="Enlarge: Grip"><img src="img/sc-grip.jpg" width="512" height="512" alt="Grip" loading="lazy"></button><figcaption>Grip</figcaption></figure>
+</div><div class="nav2"><button type="button" class="prev" aria-label="Previous image">‹</button><button type="button" class="next" aria-label="Next image">›</button></div></div></article>
+<article class="cadp"><div class="cadh"><h3>Practice parts and metric drawings</h3><p>Weekly modeling and drawing exercises, including metric parts with section views.</p></div>
+<div class="strip-w"><div class="strip">
+<figure><button type="button" class="zoom" aria-label="Enlarge: Metric bracket with section B-B"><img src="img/cad-metric.jpg" width="1400" height="906" alt="Metric bracket with section B-B" loading="lazy"></button><figcaption>Metric bracket with section B-B</figcaption></figure>
+<figure><button type="button" class="zoom" aria-label="Enlarge: Metric star knob with section D-D"><img src="img/metric2.jpg" width="1400" height="1082" alt="Metric star knob with section D-D" loading="lazy"></button><figcaption>Metric star knob with section D-D</figcaption></figure>
+<figure><button type="button" class="zoom" aria-label="Enlarge: Game controller model"><img src="img/cad-controller.jpg" width="840" height="586" alt="Game controller model" loading="lazy"></button><figcaption>Game controller model</figcaption></figure>
+<figure><button type="button" class="zoom" aria-label="Enlarge: Bearing bracket"><img src="img/cad-part1.jpg" width="581" height="505" alt="Bearing bracket" loading="lazy"></button><figcaption>Bearing bracket</figcaption></figure>
+<figure><button type="button" class="zoom" aria-label="Enlarge: Star knob"><img src="img/cad-part2.jpg" width="581" height="505" alt="Star knob" loading="lazy"></button><figcaption>Star knob</figcaption></figure>
+<figure><button type="button" class="zoom" aria-label="Enlarge: Saw blade"><img src="img/cad-part4.jpg" width="581" height="505" alt="Saw blade" loading="lazy"></button><figcaption>Saw blade</figcaption></figure>
+</div><div class="nav2"><button type="button" class="prev" aria-label="Previous image">‹</button><button type="button" class="next" aria-label="Next image">›</button></div></div></article>
+</div></section>
+
+<style>
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.card{border:1.5px solid currentColor;padding:20px;display:flex;flex-direction:column;gap:8px}
+.card h3{font-size:21px;font-weight:700}
+.card .when{font-size:14px;opacity:.75;margin:0}
+.card p{margin:0;font-size:15.5px}
+.card ul.chips{margin-top:auto;padding-top:8px!important}
+@media(max-width:900px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.cards{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band blue" id="more"><div class="wrap">
+<div class="sec-h"><h2>More work</h2><p>Web platforms, climate policy tools, wet-lab research and team leadership.</p></div>
+<div class="cards">
+<div class="card"><h3>Culture I/O</h3><p class="when">Research fellow · Fall 2025 – present</p><p>Full-stack site that collects image and text submissions from people who tap their phones on laser-cut, NFC-tagged postcards. Images go to Amazon S3 through pre-access tokens; deployed with Dokploy after comparing it with Railway. Also helped build a museum display where CLIP and YOLOv2 recognize visitors' picks.</p><ul class="chips"><li>Node.js</li><li>MongoDB</li><li>S3</li><li>NFC</li><li>Computer vision</li></ul></div>
+<div class="card"><h3>Article 6.2 Watch for IETA</h3><p class="when">Student analyst · Sep – Nov 2026</p><p>On an 8-person team tracking carbon-market deals under the Paris Agreement for the International Emissions Trading Association. Co-wrote the authorization progress report delivered before COP31, and built a local Python/JavaScript tool (~1,700 lines, 30 unit tests) that watches 23 government and registry sources and flags new developments.</p><ul class="chips"><li>Python</li><li>JavaScript</li><li>SQLite</li><li>Policy research</li></ul></div>
+<div class="card"><h3>Silver-coated apples</h3><p class="when">Independent research · 2023–24 · ISEF Regional Ricoh Sustainability Award</p><p>Made silver nanoparticles from apple, orange and banana peels by green synthesis, tracked them with UV-Vis spectroscopy, and tested them in starch coatings on apple slices. Banana and orange coatings showed no mold through day 17; controls molded by day 6–7.</p><ul class="chips"><li>Green synthesis</li><li>UV-Vis</li><li>Experimental design</li></ul></div>
+<div class="card"><h3>VEX Robotics team president</h3><p class="when">Grafton Gears · 2022–25 · elected two seasons</p><p>Grew the team from 8 to 20 students. Ran budget, inventory and sub-teams; programmed GPS-based autonomous positioning; chose gearing by modeling motor energy use; won $400 in REC Foundation online challenges to fund parts, and ran STEM outreach for younger students.</p><ul class="chips"><li>Leadership</li><li>Fusion 360</li><li>Autonomous code</li></ul></div>
+<div class="card"><h3>Reverse engineering a projector</h3><p class="when">REC Foundation online challenge · Winter 2024 · Finalist</p><p>Took apart a ViewSonic projector with two teammates, used datasheets to work out each component's role and materials, and wrote the full report on the process and what it taught our robotics team.</p><ul class="chips"><li>Teardown</li><li>Datasheets</li><li>Technical writing</li></ul></div>
+<div class="card"><h3>Lunar Bamboo Greenhouse</h3><p class="when">NASA HUNCH · 2023–24 · Semifinalist</p><p>Team design for a lunar greenhouse that sequesters carbon and supplies both food and building material for a moon base.</p><ul class="chips"><li>Systems design</li><li>Sustainability</li></ul></div>
+</div>
+</div></section>
+
+<style>
+.courses{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 32px}
+.course{border-top:3px solid var(--ink);padding-top:14px}
+.course h3{font-size:22px;font-weight:700}
+.course .when{color:var(--mute);font-size:14px;margin:4px 0 10px}
+.course ul{margin:0;padding-left:1.1em;font-size:15.5px}.course li{margin-bottom:6px}
+@media(max-width:900px){.courses{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="courses"><div class="wrap">
+<div class="sec-h"><h2>Coursework projects</h2><p></p></div>
+<div class="courses">
+<div class="course"><h3>16-bit CPU and C to MIPS to gates</h3><p class="when">ECE/CS 250 Computer Architecture · Fall 2026</p><ul>
+<li>Built a single-cycle 16-bit processor in Logisim for a custom 16-instruction ISA, with ALU, barrel shifter, 8×16-bit register file and memory-mapped I/O.</li>
+<li>Wrote the same linked-list sorter in C and hand-written MIPS, scaled to 5,000 records with no leaks under Valgrind.</li>
+<li>Designed a Moore FSM for a wearable activity tracker from D flip-flops.</li></ul></div>
+<div class="course"><h3>Real-time signal processing</h3><p class="when">ECE 280L Signals &amp; Systems Lab · Fall 2026</p><ul>
+<li>Built a real-time voice scrambler with a 2 kHz carrier and order-100 FIR filters, run across two networked PCs.</li>
+<li>Made a DTMF dialer and correlation decoder, an aliasing telephone simulation, and audio echo and reverb.</li>
+<li>Wrote Fourier analysis from scratch and checked it against MATLAB's fft; 2D FFT image filters.</li></ul></div>
+<div class="course"><h3>Algorithms in Java</h3><p class="when">CS 201 Data Structures &amp; Algorithms · Fall 2025</p><ul>
+<li>Implemented DBSCAN clustering from its specification, with no skeleton, and mapped clusters of class location data in the browser.</li>
+<li>Built word-embedding similarity search, Huffman compression, autocomplete, and Monte Carlo percolation with DFS, BFS and union-find.</li></ul></div>
+</div>
+</div></section>
+
+<style>
+.pubs{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px 56px}
+.pubs h3{font-size:22px;font-weight:700;margin-bottom:12px}
+.pubs ol,.pubs ul{margin:0;padding-left:1.1em}.pubs li{margin-bottom:12px}
+.skills{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:0;border-top:2px solid var(--ink);margin-top:8px}
+.skills dt,.skills dd{margin:0;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px}
+.skills dt{font-weight:600;padding-right:20px}
+@media(max-width:860px){.pubs{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.skills{grid-template-columns:minmax(0,1fr)}.skills dt{border-bottom:0;padding-bottom:0}}
+</style>
+<section class="band" id="pubs" style="padding-top:0"><div class="wrap">
+<div class="sec-h"><h2>Publications, awards &amp; skills</h2></div>
+<div class="pubs"><div>
+<h3>Publications</h3><ol>
+<li>Hu, K. &amp; Lu, X. (2024). <a href="https://doi.org/10.3389/frsen.2024.1477503">Spaceborne lidar measurement of global cloud properties through machine learning</a>. <i>Frontiers in Remote Sensing</i>, 5, 1477503. First author.</li>
+<li>Co-author. <a href="https://meetings-archive.aps.org/dpp/2025/bp13/63/">Design and Construction of STAR_Lite: A Compact Modular Stellarator for Edge Topology and Divertor Physics Validation</a>. APS DPP 67th Annual Meeting, Long Beach, CA, November 2025.</li>
+</ol>
+<h3 style="margin-top:28px">Awards</h3><ul>
+<li>ISEF Regional Ricoh Sustainability Award, nanoparticle food-preservation research</li>
+<li>NASA HUNCH Semifinalist: Insect NanoLab (2022–23) and Lunar Bamboo Greenhouse (2023–24)</li>
+<li>REC Foundation Online Challenges: Finalist, Reverse Engineering; Finalist, Career Readiness; 1st place, Photography</li>
+<li>Autodesk Inventor Certified User</li></ul>
+</div><div>
+<h3>Skills</h3>
+<dl class="skills">
+<dt>Languages</dt><dd>Python, C/C++, Java, JavaScript, MATLAB, R, MIPS assembly</dd>
+<dt>ML</dt><dd>Transformer, Dense U-Net, MATLAB neural networks, model validation</dd>
+<dt>PCB &amp; power</dt><dd>Altium, KiCad, LTspice/ngspice, Ansys EMI, buck converters, CAN</dd>
+<dt>Embedded</dt><dd>Arduino, ESP32, Raspberry Pi, XBee, LoRa, Meshtastic</dd>
+<dt>Digital</dt><dd>Logisim CPU design, FSMs, Valgrind</dd>
+<dt>CAD</dt><dd>Autodesk Inventor (certified), Onshape, Fusion 360, drawings</dd>
+<dt>Fabrication</dt><dd>3D printing (PLA, PLA-CF, PETG/ABS), soldering, laser cutting</dd>
+<dt>Lab</dt><dd>Hall probes, Thorlabs stages, oscilloscopes, UV-Vis, green synthesis</dd>
+<dt>Web &amp; tools</dt><dd>Node.js, MongoDB, S3, Docker, Git, Linux, SQLite</dd>
+</dl></div></div>
+</div></section>
+
+<style>
+.foot{background:var(--ink);color:var(--bg)}
+.foot .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px 48px;align-items:end}
+.foot h2{font-size:clamp(34px,4.5vw,52px);font-weight:800}
+.foot p{margin:12px 0 0;max-width:52ch}
+.foot dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:8px 18px;margin:0;font-size:16px}
+.foot dt{opacity:.7}.foot dd{margin:0;overflow-wrap:anywhere}.foot a{color:inherit}
+.foot small{display:block;grid-column:1/-1;opacity:.6;font-size:13px;border-top:1px solid color-mix(in srgb,var(--bg) 30%,transparent);padding-top:16px}
+@media(max-width:760px){.foot .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<footer class="band foot" id="contact"><div class="wrap">
+<div><h2>Let's talk</h2><p>I'm looking for research and internship roles in hardware, embedded systems and machine learning for science. I'd be glad to walk through any of these projects.</p></div>
+<dl><dt>Email</dt><dd><a href="mailto:hukaren0309@gmail.com">hukaren0309@gmail.com</a></dd>
+<dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/karen-hu-52555230a/">linkedin.com/in/karen-hu-52555230a</a></dd>
+<dt>School</dt><dd>Duke University, Pratt School of Engineering</dd></dl>
+<small>Karen Hu · Durham, NC · Photos and drawings are my own project work unless noted.</small>
+</div></footer>
+
+<style>
+dialog.lb{border:0;padding:0;background:transparent;max-width:96vw;max-height:94vh;color:#fff}
+dialog.lb::backdrop{background:rgba(6,9,15,.88)}
+dialog.lb img{max-width:96vw;max-height:84vh;width:auto;height:auto;background:#fff;margin:0 auto}
+dialog.lb p{margin:10px 0 0;text-align:center;font-size:15px}
+dialog.lb button{position:fixed;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:2px solid #fff;background:#111;color:#fff;font-size:22px;cursor:pointer}
+</style>
+<dialog class="lb" id="lb"><button type="button" id="lbx" aria-label="Close">×</button><img id="lbi" alt=""><p id="lbc"></p></dialog>
+
+<script>
+{
+const lb=document.getElementById('lb'),li=document.getElementById('lbi'),lc=document.getElementById('lbc');
+document.addEventListener('click',e=>{const z=e.target.closest('button.zoom');if(!z)return;const im=z.querySelector('img');li.src=im.src;li.alt=im.alt;lc.textContent=im.alt;try{lb.showModal()}catch(err){lb.setAttribute('open','')}});
+document.getElementById('lbx').addEventListener('click',()=>lb.close());
+lb.addEventListener('click',e=>{if(e.target===lb)lb.close()});
+for(const w of document.querySelectorAll('.strip-w')){const s=w.querySelector('.strip');const go=d=>{const f=[...s.children];const x=s.scrollLeft;let t=d>0?f.find(c=>c.offsetLeft-s.offsetLeft>x+4):[...f].reverse().find(c=>c.offsetLeft-s.offsetLeft<x-4);if(t)s.scrollTo({left:t.offsetLeft-s.offsetLeft,behavior:'smooth'})};
+const p=w.querySelector('.prev'),n=w.querySelector('.next');if(p)p.addEventListener('click',()=>go(-1));if(n)n.addEventListener('click',()=>go(1));
+s.tabIndex=0;s.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(1)}if(e.key==='ArrowLeft'){e.preventDefault();go(-1)}})}
+}
+</script>
+</body>
+</html>
